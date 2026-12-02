@@ -1,24 +1,21 @@
 import { useState } from 'react'
 
 const stages = [
-  { time: '9–11 a.m.', title: 'Morning airport reservations', copy: 'Jiang prefers this window for morning airport reservations.' },
-  { time: 'Around 1 p.m.', title: 'Lunch and possible rest', copy: 'Around one, Jiang stops for lunch and may take a break.' },
-  { time: '3–7 p.m.', title: 'Afternoon airport reservations', copy: 'Jiang prefers this window for afternoon airport reservations.' },
-  { time: 'Around 8 p.m.', title: 'Finishing time', copy: 'Jiang typically finishes around eight in the evening.' },
+  { time: '9–11 a.m.', activity: 'Airport reservations' },
+  { time: 'Around 1 p.m.', activity: 'Lunch, then rest if possible' },
+  { time: '3–7 p.m.', activity: 'Airport reservations' },
+  { time: 'Around 8 p.m.', activity: 'End of shift' },
 ]
 
 export function Timeline() {
-  const [active, setActive] = useState(0)
-  return <div className="interactive timeline">
-    <div className="route-map" aria-hidden="true" data-stage={active}>
-      <span className="map-label airport-label">Airport</span><span className="map-label city-label">Chicago</span>
-      <div className="route-line" /><div className="route-dot" />
-    </div>
-    <p className="note map-caption">Illustrative map and interview-based schedule reconstruction. No GPS records or continuous observation.</p>
-    <div className="choices timeline-choices" role="group" aria-label="Working routine">
-      {stages.map((stage, index) => <button key={stage.title} type="button" aria-pressed={active === index} onClick={() => setActive(index)}>{stage.time}</button>)}
-    </div>
-    <div className="timeline-detail" aria-live="polite"><h3>{stages[active].title}</h3><p>{stages[active].copy}</p></div>
+  return <div className="timeline">
+    <ol className="timeline-stops" role="list" aria-label="Jiang’s typical workday">
+      {stages.map(({ time, activity }) => <li key={time}>
+        <span className="timeline-time">{time}</span>
+        <span>{activity}</span>
+      </li>)}
+    </ol>
+    <p className="note">Typical schedule reconstructed from interviews.</p>
   </div>
 }
 

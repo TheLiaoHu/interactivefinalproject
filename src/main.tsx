@@ -19,7 +19,7 @@ const bodies = [
     <dl className="dashboard-stats"><div><dt>Weekly earnings target</dt><dd>$1,800–$2,100</dd></div><div><dt>Weekly rental, including insurance</dt><dd>$260</dd></div></dl>
     <p className="note">Jiang’s reported target and rental expense. His actual weekly earnings are unverified here.</p>
     <p className="source-gap">Source verification pending for the vehicle eligibility rule and Jiang’s exact words comparing the car rental to renting another apartment.</p></>,
-  <><p>A working day includes time between trips. Jiang’s usual schedule is shaped by the airport reservations he prefers and the time he sets aside to eat and rest.</p><Timeline /></>,
+  <><p>Jiang prefers two windows for airport reservations. Waiting between rides is part of his workday.</p><Timeline /></>,
   <><p>Jiang completed this documented Lyft trip in Hyde Park. Make a hypothetical choice using its figures. The screen is a recreation.</p><RideOffer /></>,
   null,
   <><p>Language barriers, unfamiliar roads and complicated platform interfaces can make the work harder to navigate. Learning the roads and the apps can help with daily decisions, while some uncertainties remain outside a driver’s control.</p><div className="notebook-entry"><h3>At O’Hare</h3><p>Jiang recalled an encounter with immigration enforcement at O’Hare. His account is a recollection. Details and exact wording are pending review of the source article.</p></div></>,
@@ -119,7 +119,7 @@ function App() {
       <h2 id="closing-title" ref={closing} tabIndex={-1} className="eyebrow">Qian Jiang</h2>
       <blockquote>“We need to be in the same group. And if one group isn't enough, we'll create more.”</blockquote>
       <p className="byline">Reporting by <strong>Chugui Liao</strong></p>
-      <p className="note">Driving scene and map are illustrations.</p>
+      <p className="note">The driving scene is an illustration.</p>
       <div className="ending-actions">
         <button className="cinema-action" onClick={restart}>Restart the journey ↻</button>
         <button className="back-to-community" onClick={() => setChapter(chapters.length - 1)}>← Back to community</button>
