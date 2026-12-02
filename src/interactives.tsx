@@ -8,14 +8,17 @@ const stages = [
 ]
 
 export function Timeline() {
-  return <div className="timeline">
-    <ol className="timeline-stops" role="list" aria-label="Jiang’s typical workday">
-      {stages.map(({ time, activity }) => <li key={time}>
-        <span className="timeline-time data-type">{time}</span>
-        <span>{activity}</span>
-      </li>)}
-    </ol>
-    <p className="note">Typical schedule reconstructed from interviews.</p>
+  return <div className="timetable">
+    <table aria-label="Jiang’s typical workday" aria-describedby="timetable-note">
+      <thead><tr><th scope="col">Time</th><th scope="col">Activity</th></tr></thead>
+      <tbody>
+        {stages.map(({ time, activity }) => <tr key={time}>
+          <th scope="row" className="timetable-time data-type">{time}</th>
+          <td>{activity}</td>
+        </tr>)}
+      </tbody>
+    </table>
+    <p className="note" id="timetable-note">Typical schedule reconstructed from interviews.</p>
   </div>
 }
 
