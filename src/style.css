@@ -106,9 +106,9 @@ h1:focus, h2:focus { outline: none; }
 .ride-start-map span::after { inset: auto -.25rem -.68rem auto; }
 .ride-start-screen button {
   min-height: 138px; padding: .4rem .5rem; border: 0; border-radius: .8rem;
-  font-size: clamp(2.5rem, 7vw, 2.75rem); font-weight: 750; background: var(--accent); color: var(--canvas);
+  font-size: clamp(2.5rem, 7vw, 2.75rem); font-weight: 750; background: var(--critical); color: var(--canvas);
 }
-.ride-start-screen button:hover { background: var(--text); }
+.ride-start-screen button:hover { background: color-mix(in srgb, var(--critical) 84%, var(--text)); }
 .ride-start-screen button:focus-visible { outline: 7px solid var(--text); outline-offset: 5px; }
 .ambient-screen { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; color: var(--accent-text); background: radial-gradient(ellipse at center, var(--panel), var(--canvas)); font-size: clamp(2rem, 7vw, 4rem); font-family: var(--font-body); }
 .ambient-road { position: absolute; inset: 12%; border: .3rem dashed var(--accent); transform: rotate(-21deg); border-radius: 40%; opacity: .32; }
