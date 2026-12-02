@@ -117,9 +117,6 @@
 .ending .closing-reveal { margin-top: 1.35rem; }
 .ending[data-visible=true] .closing-reveal { animation: closing-credits .65s 2.35s both; }
 @keyframes closing-credits { from { visibility: hidden; opacity: 0; } to { visibility: visible; opacity: 1; } }
-.closing-method { max-width: 41ch; font-size: .77rem; color: var(--muted); line-height: 1.4; }
-.closing-method summary { width: fit-content; padding-block: .35rem; cursor: pointer; color: var(--accent-text); }
-.closing-method p { margin: .35rem 0 .55rem; }
 .ending .cinema-action { margin-top: .5rem; }
 @media (prefers-reduced-motion: reduce) {
   [data-story-tone=isolated] .app-4, [data-story-tone=isolated] .film-shade { transition-delay: 0s; }

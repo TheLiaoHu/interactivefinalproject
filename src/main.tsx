@@ -154,12 +154,7 @@ function App() {
       </figure>
       <div className="closing-reveal">
         <h2 id="closing-title" className="closing-title">No One Drives Alone</h2>
-        <p className="byline">Reporting by <strong>Chugui Liao</strong></p>
-        <details className="closing-method">
-          <summary>Sources and methodology</summary>
-          <p>Jiang’s account and quotations from Jiang and Yu come from Chugui Liao’s interviews as excerpted in the project brief. The Midway reporting lead is pending independent verification.</p>
-          <p>The driving scene is an illustration. The notification and chat are fictional. The reflection describes hypothetical consequences, which depend on individual circumstances.</p>
-        </details>
+        <p className="byline">By <strong>Chugui Liao</strong></p>
         <div className="ending-actions">
           <button className="cinema-action" onClick={restart}>Restart the journey ↻</button>
           <button className="back-to-community" onClick={() => setChapter(chapters.length - 1)}>← Back to community</button>
