@@ -97,9 +97,8 @@ function App() {
     <div className="scene-shade" aria-hidden="true" />
     <div className="film-shade" aria-hidden="true" />
     <section className="opening cinema-copy" data-visible={chapter === -1} inert={chapter !== -1} aria-labelledby="story-title">
-      <p className="eyebrow">Chicago · Labor &amp; Immigration</p>
       <h1 id="story-title" className="hero-title" ref={opening} tabIndex={-1}><span>No One</span>{' '}<span>Drives Alone</span></h1>
-      <p className="deck">Behind the wheel in Chicago, a Chinese immigrant driver navigates the uncertain economics of rideshare work and finds connection with other drivers.</p>
+      <p className="deck">A Chinese immigrant rideshare driver story</p>
       <p className="byline">By <strong>Chugui Liao</strong></p>
     </section>
     <span className="scene-credit" data-visible={!reading}>Illustrated Chicago neighborhood</span>
