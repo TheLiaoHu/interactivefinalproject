@@ -71,6 +71,14 @@ h1:focus, h2:focus { outline: none; }
 .byline { font-size: .87rem; margin: .65rem 0; }
 .byline { color: var(--text-secondary); }
 .byline strong { color: var(--text-heading); }
+.start-hint {
+  margin: .85rem 0 0; color: var(--text-secondary); font-size: .8rem;
+  opacity: 0; visibility: hidden; animation: reveal-start-hint .45s ease 5s forwards;
+}
+@keyframes reveal-start-hint {
+  from { opacity: 0; visibility: visible; }
+  to { opacity: 1; visibility: visible; }
+}
 .cinema-action {
   border: 1px solid var(--line); background: color-mix(in srgb, var(--canvas) 85%, transparent); color: var(--text-body);
   padding: .75rem .95rem; min-height: 44px; margin-top: 1.15rem; display: inline-flex;

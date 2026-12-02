@@ -100,6 +100,7 @@ function App() {
       <h1 id="story-title" className="hero-title" ref={opening} tabIndex={-1}><span>No One</span>{' '}<span>Drives Alone</span></h1>
       <p className="deck">A Chinese Immigrant Rideshare Driver Story</p>
       <p className="byline">By <strong>Chugui Liao</strong></p>
+      {chapter === -1 && <p className="start-hint">Click <strong>Start ride</strong> to begin the story.</p>}
     </section>
     <span className="scene-credit" data-visible={!reading}>Illustrated Chicago neighborhood</span>
     {!reading && <div className="scenery-control-exterior">{sceneryControl}</div>}
