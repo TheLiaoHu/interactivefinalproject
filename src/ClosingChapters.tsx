@@ -8,22 +8,24 @@ const messages = [
   { driver: 'A', text: 'Let’s keep everyone informed.' },
 ] as const
 
-const reflections = [
-  'Not every driver receives the same information.',
-  'Without timely information or a support network, an encounter with immigration enforcement may bring risks that extend far beyond a single working day.',
-  'If detained, an immigrant worker may face lost income, separation from family, the need for legal representation, and an uncertain legal process.',
-  'Depending on the circumstances, seeking release may involve immigration proceedings, bond or parole.',
-  'How would you navigate that uncertainty alone?',
+const detentionConsequences = [
+  'Immediate loss of income',
+  'Separation from family',
+  'Prolonged immigration detention',
+  'Transfer to an out-of-state detention facility',
+  'Thousands of dollars in potential legal expenses',
+  'Immigration court proceedings',
+  'Possible deportation',
 ]
 
 export type MessageScene =
   | { stage: 'introduction' }
   | { stage: 'notification' }
   | { stage: 'chat'; shown: number; paused: boolean }
-  | { stage: 'reflection'; index: number }
+  | { stage: 'consequences' }
 
 type MessageEvent =
-  | { type: 'notify' | 'dismiss' | 'show-message' | 'show-all' | 'pause-resume' | 'next-reflection' | 'back' | 'reset' }
+  | { type: 'notify' | 'dismiss' | 'show-message' | 'show-all' | 'pause-resume' | 'back' | 'reset' }
   | { type: 'open'; revealImmediately: boolean }
 
 export const initialMessageScene: MessageScene = { stage: 'introduction' }
@@ -37,7 +39,7 @@ export function messageSceneReducer(scene: MessageScene, event: MessageEvent): M
         ? { stage: 'chat', shown: event.revealImmediately ? messages.length : 1, paused: false }
         : scene
     case 'dismiss':
-      return scene.stage === 'notification' ? { stage: 'reflection', index: 0 } : scene
+      return scene.stage === 'notification' ? { stage: 'consequences' } : scene
     case 'show-message':
       return scene.stage === 'chat' && !scene.paused && scene.shown < messages.length
         ? { ...scene, shown: scene.shown + 1 }
@@ -46,13 +48,8 @@ export function messageSceneReducer(scene: MessageScene, event: MessageEvent): M
       return scene.stage === 'chat' ? { ...scene, shown: messages.length } : scene
     case 'pause-resume':
       return scene.stage === 'chat' ? { ...scene, paused: !scene.paused } : scene
-    case 'next-reflection':
-      return scene.stage === 'reflection' && scene.index < reflections.length - 1
-        ? { ...scene, index: scene.index + 1 }
-        : scene
     case 'back':
-      if (scene.stage === 'reflection' && scene.index > 0) return { ...scene, index: scene.index - 1 }
-      return scene.stage === 'chat' || scene.stage === 'reflection' ? { stage: 'notification' } : scene
+      return scene.stage === 'chat' || scene.stage === 'consequences' ? { stage: 'notification' } : scene
     case 'reset':
       return initialMessageScene
   }
@@ -60,14 +57,15 @@ export function messageSceneReducer(scene: MessageScene, event: MessageEvent): M
 
 export function messageSceneAction(scene: MessageScene) {
   if (scene.stage === 'chat' && scene.shown === messages.length) return 'continue'
-  if (scene.stage === 'reflection') return scene.index === reflections.length - 1 ? 'continue' : 'next-reflection'
+  if (scene.stage === 'consequences') return 'continue'
   return null
 }
 
-export function MessageChapter({ scene, dispatch, active }: {
+export function MessageChapter({ scene, dispatch, active, onOpenSources }: {
   scene: MessageScene
   dispatch: Dispatch<MessageEvent>
   active: boolean
+  onOpenSources: () => void
 }) {
   useEffect(() => {
     if (!active) return
@@ -114,14 +112,17 @@ export function MessageChapter({ scene, dispatch, active }: {
     </>
   }
 
-  if (scene.stage === 'reflection') {
+  if (scene.stage === 'consequences') {
     return <>
-      <h2 className="chapter-title-quiet" tabIndex={-1}>On your own</h2>
-      <p className="simulation-label">This is an illustrative scenario, not a prediction of what would happen to an individual driver.</p>
-      <p className="note reflection-count">Reflection <span className="data-type">{scene.index + 1}</span> of <span className="data-type">{reflections.length}</span></p>
-      <div className="reflection-panel" key={scene.index}>
-        <p tabIndex={-1} data-reflection-current>{reflections[scene.index]}</p>
-      </div>
+      <h2 className="chapter-title-quiet" tabIndex={-1}>When a Working Day Ends in Detention</h2>
+      <p className="note detention-source">Illustrative scenario</p>
+      <p>For immigrant rideshare drivers, an arrest can mean:</p>
+      <ul className="detention-consequences" role="list">
+        {detentionConsequences.map((consequence, index) => <li key={consequence} style={{ animationDelay: `${index * 140}ms` }}>{consequence}</li>)}
+      </ul>
+      <p className="note detention-source">
+        <a href="#reporting-and-sources" onClick={event => { event.preventDefault(); onOpenSources() }}>Based on documented experiences during Operation Midway Blitz and immigration court procedures.</a> Individual outcomes vary.
+      </p>
     </>
   }
 
