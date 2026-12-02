@@ -46,8 +46,8 @@
   font-size: clamp(2rem, 10.7vw, 7.5rem);
   line-height: 1.04;
   text-transform: uppercase;
-  color: #f0ede4;
-  text-shadow: 0 2px 12px #12161188;
+  color: var(--text);
+  text-shadow: 0 2px 12px color-mix(in srgb, var(--canvas) 75%, transparent);
 }
 .hero-title span { display: block; white-space: nowrap; }
 .chapter-title, .chapter-title-quiet { margin: 0 0 .9rem; line-height: 1.15; }

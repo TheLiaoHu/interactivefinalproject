@@ -11,7 +11,7 @@
 .scenery-control-exterior { position: absolute; z-index: 2; right: var(--gutter); bottom: .45rem; }
 .scenery-control {
   min-height: 42px; padding: .3rem .45rem; border: 0; background: transparent;
-  color: #c3c9bf; font-size: .67rem;
+  color: var(--muted); font-size: .67rem;
 }
 .scenery-control:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) {
