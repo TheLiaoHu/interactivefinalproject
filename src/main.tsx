@@ -92,7 +92,7 @@ function App() {
     setChapter(-1)
   }
 
-  return <main className="documentary" data-reading={reading} data-story-tone={tone} data-notification-shot={notificationShot}>
+  return <main className="documentary" data-reading={reading} data-opening={chapter === -1} data-story-tone={tone} data-notification-shot={notificationShot}>
     <div className="environment"><DrivingScene shot={shot} paused={sceneryPaused} onAvailable={setSceneryAvailable} /></div>
     <div className="scene-shade" aria-hidden="true" />
     <div className="film-shade" aria-hidden="true" />
@@ -101,15 +101,18 @@ function App() {
       <h1 id="story-title" className="hero-title" ref={opening} tabIndex={-1}><span>No One</span>{' '}<span>Drives Alone</span></h1>
       <p className="deck">Behind the wheel in Chicago, a Chinese immigrant driver navigates the uncertain economics of rideshare work and finds connection with other drivers.</p>
       <p className="byline">By <strong>Chugui Liao</strong></p>
-      <button type="button" className="cinema-action" onClick={() => setChapter(0)}>Begin the journey <span aria-hidden="true">→</span></button>
     </section>
     <span className="scene-credit" data-visible={!reading}>Illustrated Chicago neighborhood</span>
     {!reading && <div className="scenery-control-exterior">{sceneryControl}</div>}
     <div className="phone">
       <div className="phone-screen">
-        <div className="ambient-screen" aria-hidden="true">
+        {chapter === -1 ? <div className="ride-start-screen">
+          <p>Simulated ride</p>
+          <div className="ride-start-map" aria-hidden="true"><span /></div>
+          <button type="button" onClick={() => setChapter(0)}>Start ride</button>
+        </div> : <div className="ambient-screen" aria-hidden="true">
           <div className="ambient-road" /><span>Chicago</span>
-        </div>
+        </div>}
         <div className="reader" inert={!reading}>
           <div className="phone-status"><span>Chicago</span><i aria-hidden="true" />{reading && sceneryControl}</div>
           <div className="panels" ref={panels} key={session}>
