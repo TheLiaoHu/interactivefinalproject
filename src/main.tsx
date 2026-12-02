@@ -102,7 +102,7 @@ function App() {
         <p className="deck">A Chinese Immigrant Rideshare Driver Story</p>
         <p className="byline">By <strong>Chugui Liao</strong></p>
       </div>
-      {chapter === -1 && <p className="start-hint">Click <strong>Start ride</strong> to begin the story.</p>}
+      {chapter === -1 && <p className="start-hint">Click <strong>START RIDE</strong> to begin the story.</p>}
     </section>
     <span className="scene-credit" data-visible={!reading}>Illustrated Chicago neighborhood</span>
     {!reading && <div className="scenery-control-exterior">{sceneryControl}</div>}
@@ -111,7 +111,7 @@ function App() {
         {chapter === -1 ? <div className="ride-start-screen">
           <p className="editorial-strip">New Ride Request</p>
           <div className="ride-start-map" aria-hidden="true"><span /></div>
-          <button type="button" onClick={() => setChapter(0)}>Start ride</button>
+          <button type="button" onClick={() => setChapter(0)}>START RIDE</button>
         </div> : <div className="ambient-screen" aria-hidden="true">
           <div className="ambient-road" /><span>Chicago</span>
         </div>}
