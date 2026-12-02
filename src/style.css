@@ -71,14 +71,23 @@ h1:focus, h2:focus { outline: none; }
 .byline { font-size: .87rem; margin: .65rem 0; }
 .byline { color: var(--text-secondary); }
 .byline strong { color: var(--text-heading); }
+.opening { display: grid; align-items: center; }
+.opening-title-block, .start-hint { grid-area: 1 / 1; }
+.opening[data-visible=true] .opening-title-block { animation: fade-opening-title .65s ease 5s forwards; }
 .start-hint {
-  margin: .85rem 0 0; color: var(--text-secondary); font-size: .8rem;
-  opacity: 0; visibility: hidden; animation: reveal-start-hint .45s ease 5s forwards;
+  max-width: 20ch; margin: 0; color: var(--text-heading); font-family: var(--font-body);
+  font-size: clamp(1.35rem, 4.2vw, 2.75rem); font-weight: 450; line-height: 1.25;
+  text-shadow: 0 2px 8px var(--canvas); opacity: 0; visibility: hidden;
 }
+.opening[data-visible=true] .start-hint {
+  animation: reveal-start-hint .6s ease 5.35s forwards, pulse-start-hint 2.25s ease-in-out 5.95s 2;
+}
+@keyframes fade-opening-title { to { opacity: 0; } }
 @keyframes reveal-start-hint {
   from { opacity: 0; visibility: visible; }
-  to { opacity: 1; visibility: visible; }
+  to { opacity: .88; visibility: visible; }
 }
+@keyframes pulse-start-hint { 0%, 100% { opacity: .88; } 50% { opacity: .68; } }
 .cinema-action {
   border: 1px solid var(--line); background: color-mix(in srgb, var(--canvas) 85%, transparent); color: var(--text-body);
   padding: .75rem .95rem; min-height: 44px; margin-top: 1.15rem; display: inline-flex;
@@ -218,4 +227,5 @@ blockquote { margin: 0 0 1rem; font-size: clamp(1.35rem, 3.85vw, 3.15rem); line-
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; transition-delay: 0s !important; }
+  .opening[data-visible=true] .start-hint { animation: reveal-start-hint .001s linear 5s forwards; }
 }
