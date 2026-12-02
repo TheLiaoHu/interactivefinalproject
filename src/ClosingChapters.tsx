@@ -64,11 +64,10 @@ export function messageSceneAction(scene: MessageScene) {
   return null
 }
 
-export function MessageChapter({ scene, dispatch, active, title }: {
+export function MessageChapter({ scene, dispatch, active }: {
   scene: MessageScene
   dispatch: Dispatch<MessageEvent>
   active: boolean
-  title: string
 }) {
   useEffect(() => {
     if (!active) return
@@ -126,9 +125,7 @@ export function MessageChapter({ scene, dispatch, active, title }: {
     </>
   }
 
-  return <>
-    <h2 tabIndex={-1}>{title}</h2>
-    <p>Making a living is only part of the challenge. For immigrant rideshare drivers, working alone can also mean navigating risks that have little to do with earning money.</p>
+  return (
     <div className="notification-banner" data-arrived={scene.stage === 'notification'}>
       <div className="sim-notification" role="status">
         {scene.stage === 'notification' && <>
@@ -138,7 +135,7 @@ export function MessageChapter({ scene, dispatch, active, title }: {
             <span className="notification-age" aria-hidden="true">now</span>
           </div>
           <p className="notification-title">Driver Community — <span lang="zh-Hans">司机互助群</span></p>
-          <p>Immigration enforcement activity reported near the airport rideshare lot.</p>
+          <p>1 new message</p>
         </>}
       </div>
       {scene.stage === 'notification' && <div className="notification-choices" role="group" aria-label="Simulated notification choices">
@@ -146,7 +143,7 @@ export function MessageChapter({ scene, dispatch, active, title }: {
         <button type="button" onClick={() => dispatch({ type: 'dismiss' })}>Dismiss</button>
       </div>}
     </div>
-  </>
+  )
 }
 
 const communityTopics = [

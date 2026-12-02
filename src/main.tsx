@@ -11,7 +11,7 @@ const chapters = [
   { app: 'Navigation', title: 'Waiting Is Work' },
   { app: 'Ride request', title: 'Would You Take This Ride?' },
   { app: 'Earnings wallet', title: 'Can You Make a Living?' },
-  { app: 'Navigation', title: 'A Message at the Right Time' },
+  { app: 'Navigation', title: 'Driver message notification' },
   { app: 'Community', title: 'No One Drives Alone' },
 ]
 
@@ -42,6 +42,7 @@ function App() {
   const messageAction = inMessage ? messageSceneAction(messageScene) : null
   const reflectionIndex = inMessage && messageScene.stage === 'reflection' ? messageScene.index : null
   const inChat = inMessage && messageScene.stage === 'chat'
+  const notificationShot = inMessage && (messageScene.stage === 'introduction' || messageScene.stage === 'notification')
   const tone = inMessage ? (reflectionIndex === null ? 'quiet' : 'isolated') : chapter === 5 ? 'connected' : undefined
 
   useEffect(() => {
@@ -50,11 +51,13 @@ function App() {
     if (reading) {
       if (panels.current) panels.current.scrollTop = 0
       const selector = reflectionIndex === null ? 'h2' : '[data-reflection-current]'
-      panels.current?.querySelector<HTMLElement>('[data-active="true"] ' + selector)?.focus({ preventScroll: true })
+      const panel = panels.current?.querySelector<HTMLElement>('[data-active="true"]')
+      const target = notificationShot ? panel : panel?.querySelector<HTMLElement>(selector)
+      target?.focus({ preventScroll: true })
     } else {
       (ending ? closing : opening).current?.focus({ preventScroll: true })
     }
-  }, [chapter, earningsStep, ending, inChat, reading, reflectionIndex])
+  }, [chapter, earningsStep, ending, inChat, notificationShot, reading, reflectionIndex])
 
   function goBack() {
     if (inEarnings && earningsStep !== 1) {
@@ -83,7 +86,7 @@ function App() {
     setChapter(-1)
   }
 
-  return <main className="documentary" data-reading={reading} data-story-tone={tone}>
+  return <main className="documentary" data-reading={reading} data-story-tone={tone} data-notification-shot={notificationShot}>
     <div className="environment"><DrivingScene /></div>
     <div className="scene-shade" aria-hidden="true" />
     <div className="film-shade" aria-hidden="true" />
@@ -105,11 +108,13 @@ function App() {
           <div className="panels" ref={panels} key={session}>
             {chapters.map((item, index) => {
               const app = index === 4 && inChat ? 'Group chat' : item.app
-              return <article key={item.title} data-active={chapter === index} hidden={chapter !== index} className={'app-panel app-' + index}>
-                <p className="eyebrow">{app}{index === 3 && ` · Step ${earningsStep} of 3`}</p>
+              const notificationPanel = index === 4 && notificationShot
+              return <article key={item.title} data-active={chapter === index} hidden={chapter !== index} className={'app-panel app-' + index}
+                tabIndex={notificationPanel ? -1 : undefined} aria-label={notificationPanel ? item.title : undefined}>
+                {!notificationPanel && <p className="eyebrow">{app}{index === 3 && ` · Step ${earningsStep} of 3`}</p>}
                 {index < 3 && <><h2 tabIndex={-1}>{item.title}</h2>{bodies[index]}</>}
                 {index === 3 && <EarningsChapter title={item.title} step={earningsStep} onSpendingConfirmed={() => setEarningsStep(2)} onSkip={goForward} />}
-                {index === 4 && <MessageChapter title={item.title} scene={messageScene} dispatch={dispatchMessage} active={inMessage} />}
+                {index === 4 && <MessageChapter scene={messageScene} dispatch={dispatchMessage} active={inMessage} />}
                 {index === 5 && <CommunityChapter title={item.title} />}
               </article>
             })}
