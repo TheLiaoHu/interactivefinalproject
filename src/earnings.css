@@ -21,7 +21,7 @@
 }
 .budget-result[data-balance=positive] { --balance-color: var(--text-data); }
 .budget-result[data-balance=negative] { --balance-color: var(--critical); }
-.budget-result .note { margin: 0; }
+.budget-result .note, .budget-result .component-label { margin: 0; }
 .budget-amount {
   margin: .3rem 0 .4rem; color: var(--text-data); line-height: 1.1;
   overflow-wrap: anywhere;

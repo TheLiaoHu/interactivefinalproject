@@ -105,7 +105,7 @@ export function EarningsChapter({ title, step, onSpendingConfirmed, onSkip }: {
   return <>
     <h2 className="chapter-title" tabIndex={-1}>{title}</h2>
     <section className="budget-result" aria-label="Weekly estimate" data-balance={roundedBalance === 0 ? 'even' : balance < 0 ? 'negative' : 'positive'}>
-      <p className="note">Estimated weekly earnings after driving expenses</p>
+      <p className="component-label">Estimated weekly earnings after driving expenses</p>
       <p className="budget-amount financial-metric">{dollars.format(net)}</p>
       <p className="note">For your <span className="data-type">{weeklyHours}</span>-hour workweek</p>
       <p className="budget-balance">{balanceLabel} <strong className="data-type">{dollars.format(roundedBalance)}</strong> <span>before taxes</span></p>

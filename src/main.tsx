@@ -106,7 +106,7 @@ function App() {
     <div className="phone">
       <div className="phone-screen">
         {chapter === -1 ? <div className="ride-start-screen">
-          <p>New Ride Request</p>
+          <p className="editorial-strip">New Ride Request</p>
           <div className="ride-start-map" aria-hidden="true"><span /></div>
           <button type="button" onClick={() => setChapter(0)}>Start ride</button>
         </div> : <div className="ambient-screen" aria-hidden="true">

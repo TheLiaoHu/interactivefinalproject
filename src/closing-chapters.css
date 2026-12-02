@@ -31,7 +31,7 @@
 .sim-notification p { margin: 0; font-size: .88rem; line-height: 1.4; }
 .notification-meta {
   display: flex; align-items: center; gap: .45rem; margin-bottom: .55rem;
-  color: var(--panel); font-size: .75rem; font-weight: 500;
+  font-size: .75rem; font-weight: 600;
 }
 .notification-icon {
   position: relative; flex: 0 0 1.2rem; height: 1.2rem;

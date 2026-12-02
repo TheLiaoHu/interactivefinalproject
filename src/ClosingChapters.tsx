@@ -130,7 +130,7 @@ export function MessageChapter({ scene, dispatch, active, onOpenSources }: {
     <div className="notification-banner" data-arrived={scene.stage === 'notification'}>
       <div className="sim-notification" role="status">
         {scene.stage === 'notification' && <>
-          <div className="notification-meta">
+          <div className="notification-meta editorial-strip">
             <span className="notification-icon" aria-hidden="true" />
             <span>Simulated message</span>
             <span className="notification-age" aria-hidden="true">now</span>
@@ -159,7 +159,7 @@ export function CommunityChapter({ title }: { title: string }) {
   return <>
     <h2 className="chapter-title" tabIndex={-1}>{title}</h2>
     <aside className="editorial-context" aria-labelledby="midway-verification-title">
-      <h3 className="section-title" id="midway-verification-title">Reporting in progress · Midway</h3>
+      <h3 className="section-title editorial-strip" id="midway-verification-title">Reporting in progress · Midway</h3>
       <p>A reporting lead points to October 18, 2025, at the Midway Airport rideshare lot and a possible connection to Operation Midway Blitz. The date, location, agencies involved, and circumstances still need independent verification.</p>
     </aside>
     <section className="community-recollection" aria-labelledby="jiang-recollection-title">
@@ -177,7 +177,7 @@ export function CommunityChapter({ title }: { title: string }) {
       <p>Jiang hopes more Chinese drivers will join SEIU Local 1 and build relationships beyond their immediate social and family circles.</p>
     </section>
     <section className="community-messaging" aria-labelledby="community-topics-title">
-      <h3 className="section-title" id="community-topics-title">What drivers share</h3>
+      <h3 className="section-title editorial-strip" id="community-topics-title">What drivers share</h3>
       <p className="note">Illustrated topics from driver networks.</p>
       <ul role="list">
         {communityTopics.map(([topic, description]) => <li key={topic}><strong>{topic}</strong><span>{description}</span></li>)}
