@@ -89,7 +89,7 @@ h1:focus, h2:focus { outline: none; }
   position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 1rem; padding: 1.2rem; background: var(--recessed);
 }
-.ride-start-screen p { margin: 0; font-size: 1.75rem; color: var(--text); font-weight: 650; }
+.ride-start-screen p { margin: 0; padding: .65rem .7rem; border-radius: .7rem; background: var(--text); color: var(--canvas); font-size: 1.85rem; font-weight: 650; }
 .ride-start-map {
   display: grid; place-items: center; min-height: 0; overflow: hidden; border-radius: .7rem;
   background: repeating-linear-gradient(23deg, transparent 0 2.2rem, color-mix(in srgb, var(--line) 32%, transparent) 2.25rem 2.4rem),
