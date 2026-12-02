@@ -19,6 +19,10 @@ Import the repository into Vercel and select the Vite preset. Use `npm ci` to in
 
 ## Reporting and illustrations
 
-V2 stages the story as a linear documentary inside one simulated phone. The opening and closing use a canvas driving illustration textured with the original AI-generated illustration. Reduced-motion preferences pause the driving scene and shorten transitions.
+The story unfolds in accessible HTML inside a simulated phone. The exterior is a Chicago-inspired illustration. Its street, buildings, vehicles and sedan interior use original procedural geometry, and all textures are generated locally by the scene code.
 
-The story uses the supplied briefs. The V2 brief provides the reconstructed schedule and closing quotation. The source article, documentary photographs, specific vehicle eligibility rule, rental quotation and additional interview excerpts remain pending. The ride decision and simulator are hypothetical. The map and community interface illustrate the reporting.
+The renderer uses Three.js (MIT). The two WebP fallback frames in `public/` are stills from the project's original renderer. No third-party models, texture packs, or game assets are bundled. The supplied images guided the design as references.
+
+The WebGL renderer loads separately from the article. Seven reusable street blocks supply the driving loop. The renderer caps pixel density, can lower resolution on slower devices, and omits dynamic shadows on narrow screens. The scenery can be paused. Reduced-motion preferences keep the street and lighting still and shorten camera transitions. Without WebGL, the fallback frames preserve access to the full story.
+
+The story uses the supplied briefs. The V2 brief provides the reconstructed schedule and closing quotation. The source article, documentary photographs, specific vehicle eligibility rule and rental quotation remain pending. The ride decision, simulator and notification scenarios are illustrative.

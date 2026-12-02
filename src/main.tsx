@@ -29,6 +29,8 @@ function App() {
   const [session, setSession] = useState(0)
   const [earningsStep, setEarningsStep] = useState<EarningsStep>(1)
   const [messageScene, dispatchMessage] = useReducer(messageSceneReducer, initialMessageScene)
+  const [sceneryPaused, setSceneryPaused] = useState(false)
+  const [sceneryAvailable, setSceneryAvailable] = useState(false)
   const panels = useRef<HTMLDivElement>(null)
   const opening = useRef<HTMLHeadingElement>(null)
   const closing = useRef<HTMLQuoteElement>(null)
@@ -44,6 +46,9 @@ function App() {
   const inChat = inMessage && messageScene.stage === 'chat'
   const notificationShot = inMessage && (messageScene.stage === 'introduction' || messageScene.stage === 'notification')
   const tone = inMessage ? (reflectionIndex === null ? 'quiet' : 'isolated') : chapter === 5 ? 'connected' : undefined
+  const shot = notificationShot ? 'notification' : reading ? 'reader' : 'windshield'
+  const sceneryControl = sceneryAvailable && <button type="button" className="scenery-control"
+    onClick={() => setSceneryPaused(value => !value)}>{sceneryPaused ? 'Resume scenery' : 'Pause scenery'}</button>
 
   useEffect(() => {
     if (chapter === -1 && previous.current === -1) return
@@ -87,7 +92,7 @@ function App() {
   }
 
   return <main className="documentary" data-reading={reading} data-story-tone={tone} data-notification-shot={notificationShot}>
-    <div className="environment"><DrivingScene /></div>
+    <div className="environment"><DrivingScene shot={shot} paused={sceneryPaused} onAvailable={setSceneryAvailable} /></div>
     <div className="scene-shade" aria-hidden="true" />
     <div className="film-shade" aria-hidden="true" />
     <section className="opening cinema-copy" data-visible={chapter === -1} inert={chapter !== -1} aria-labelledby="story-title">
@@ -97,14 +102,15 @@ function App() {
       <p className="byline">By <strong>Chugui Liao</strong></p>
       <button type="button" className="cinema-action" onClick={() => setChapter(0)}>Begin the journey <span aria-hidden="true">→</span></button>
     </section>
-    <span className="scene-credit" data-visible={!reading}>Animated illustration · Chicago</span>
+    <span className="scene-credit" data-visible={!reading}>Illustrated Chicago neighborhood</span>
+    {!reading && <div className="scenery-control-exterior">{sceneryControl}</div>}
     <div className="phone">
       <div className="phone-screen">
         <div className="ambient-screen" aria-hidden="true">
           <div className="ambient-road" /><span>Chicago</span>
         </div>
         <div className="reader" inert={!reading}>
-          <div className="phone-status"><span>Chicago</span><i aria-hidden="true" /><span aria-hidden="true">▴ ▰</span></div>
+          <div className="phone-status"><span>Chicago</span><i aria-hidden="true" />{reading && sceneryControl}</div>
           <div className="panels" ref={panels} key={session}>
             {chapters.map((item, index) => {
               const app = index === 4 && inChat ? 'Group chat' : item.app

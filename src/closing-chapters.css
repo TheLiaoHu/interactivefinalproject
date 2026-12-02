@@ -4,13 +4,13 @@
 [data-story-tone=connected] .environment { filter: blur(8px) sepia(.14); }
 [data-story-tone=connected] .film-shade { background: #241c17; opacity: .58; }
 
-[data-notification-shot=true] .environment { transform: scale(1.1); filter: blur(2px) saturate(.72); }
+[data-notification-shot=true] .environment { filter: blur(1px) saturate(.78); }
 [data-notification-shot=true] .film-shade { opacity: .35; }
 [data-notification-shot=true] .phone {
-  top: 54%; left: 59%; transform: translate(-50%, -50%) scale(.82);
+  width: min(var(--phone-width), 46dvh); top: 54%; left: 59%; transform: translate(-50%, -50%) scale(.82);
 }
 [data-notification-shot=true] .phone::before { height: 13%; opacity: .85; }
-[data-notification-shot=true] .app-4 { background: radial-gradient(ellipse at 48% 20%, #273a42, #151e23 75%); }
+[data-notification-shot=true] .app-4 { background: radial-gradient(ellipse at 48% 20%, #343d35, #1b251f 75%); }
 [data-notification-shot=true] .app-4:focus { outline: none; }
 .notification-banner { margin-inline: auto; }
 @media (max-width: 619px) {

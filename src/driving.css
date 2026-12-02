@@ -1,0 +1,19 @@
+.driving-scene, .driving-scene canvas, .driving-fallback {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+}
+.driving-fallback img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 53% center; }
+.driving-scene canvas { opacity: 0; }
+.driving-scene[data-webgl=true] canvas { opacity: 1; }
+.driving-scene[data-webgl=true] .driving-fallback { visibility: hidden; }
+.driving-fallback { transition: transform var(--camera); transform-origin: 68% 65%; }
+[data-reading=true] .driving-fallback { transform: scale(1.26); }
+[data-notification-shot=true] .driving-fallback { transform: scale(1.08); }
+.scenery-control-exterior { position: absolute; z-index: 2; right: var(--gutter); bottom: .45rem; }
+.scenery-control {
+  min-height: 42px; padding: .3rem .45rem; border: 0; background: transparent;
+  color: #c3c9bf; font-size: .67rem;
+}
+.scenery-control:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  .scenery-control { display: none; }
+}
