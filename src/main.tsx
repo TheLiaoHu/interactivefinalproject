@@ -1,17 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useReducer, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { DrivingScene } from './DrivingScene'
-import { Timeline, RideOffer, Network } from './interactives'
+import { Timeline, RideOffer } from './interactives'
 import { EarningsChapter, spendingFormId, type EarningsStep } from './EarningsChapter'
 import './style.css'
+import { CommunityChapter, MessageChapter, initialMessageScene, messageSceneAction, messageSceneReducer } from './ClosingChapters'
 
 const chapters = [
   { app: 'Driver dashboard', title: 'A Better Living?' },
   { app: 'Navigation', title: 'Waiting Is Work' },
   { app: 'Ride request', title: 'Would You Take This Ride?' },
   { app: 'Earnings wallet', title: 'Can You Make a Living?' },
-  { app: 'Driver’s notebook', title: 'More Than a Paycheck' },
-  { app: 'Community', title: 'Finding Each Other' },
+  { app: 'Navigation', title: 'A Message at the Right Time' },
+  { app: 'Community', title: 'No One Drives Alone' },
 ]
 
 const bodies = [
@@ -21,39 +22,45 @@ const bodies = [
     <p className="source-gap">Source verification pending for the vehicle eligibility rule and Jiang’s exact words comparing the car rental to renting another apartment.</p></>,
   <><p>Jiang prefers two windows for airport reservations. Waiting between rides is part of his workday.</p><Timeline /></>,
   <><p>Jiang completed this documented Lyft trip in Hyde Park. Make a hypothetical choice using its figures. The screen is a recreation.</p><RideOffer /></>,
-  null,
-  <><p>Language barriers, unfamiliar roads and complicated platform interfaces can make the work harder to navigate. Learning the roads and the apps can help with daily decisions, while some uncertainties remain outside a driver’s control.</p><div className="notebook-entry"><h3>At O’Hare</h3><p>Jiang recalled an encounter with immigration enforcement at O’Hare. His account is a recollection. Details and exact wording are pending review of the source article.</p></div></>,
-  <><p>Jiang’s efforts to organize Chinese rideshare drivers start with connecting people who often work alone. In WeChat groups, drivers can exchange information about traffic, safety and vehicle repairs.</p><Network /><p>Jiang hopes more drivers will connect through SEIU Local 1.</p><p className="source-gap">Additional interview excerpts are pending review of the source article.</p></>,
 ]
 
 function App() {
   const [chapter, setChapter] = useState(-1)
   const [session, setSession] = useState(0)
   const [earningsStep, setEarningsStep] = useState<EarningsStep>(1)
+  const [messageScene, dispatchMessage] = useReducer(messageSceneReducer, initialMessageScene)
   const panels = useRef<HTMLDivElement>(null)
   const opening = useRef<HTMLHeadingElement>(null)
-  const closing = useRef<HTMLHeadingElement>(null)
+  const closing = useRef<HTMLQuoteElement>(null)
   const previous = useRef(-1)
   const reading = chapter >= 0 && chapter < chapters.length
   const ending = chapter === chapters.length
   const inEarnings = chapter === 3
   const enteringSpending = inEarnings && earningsStep === 1
   const choosingSchedule = inEarnings && earningsStep === 2
+  const inMessage = chapter === 4
+  const messageAction = inMessage ? messageSceneAction(messageScene) : null
+  const reflectionIndex = inMessage && messageScene.stage === 'reflection' ? messageScene.index : null
+  const inChat = inMessage && messageScene.stage === 'chat'
+  const tone = inMessage ? (reflectionIndex === null ? 'quiet' : 'isolated') : chapter === 5 ? 'connected' : undefined
 
   useEffect(() => {
     if (chapter === -1 && previous.current === -1) return
     previous.current = chapter
     if (reading) {
       if (panels.current) panels.current.scrollTop = 0
-      panels.current?.querySelector<HTMLElement>('[data-active="true"] h2')?.focus({ preventScroll: true })
+      const selector = reflectionIndex === null ? 'h2' : '[data-reflection-current]'
+      panels.current?.querySelector<HTMLElement>('[data-active="true"] ' + selector)?.focus({ preventScroll: true })
     } else {
       (ending ? closing : opening).current?.focus({ preventScroll: true })
     }
-  }, [chapter, earningsStep, ending, reading])
+  }, [chapter, earningsStep, ending, inChat, reading, reflectionIndex])
 
   function goBack() {
     if (inEarnings && earningsStep !== 1) {
       setEarningsStep(earningsStep === 3 ? 2 : 1)
+    } else if (inChat || reflectionIndex !== null) {
+      dispatchMessage({ type: 'back' })
     } else {
       setChapter(chapter - 1)
     }
@@ -62,6 +69,8 @@ function App() {
   function goForward() {
     if (choosingSchedule) {
       setEarningsStep(3)
+    } else if (messageAction === 'next-reflection') {
+      dispatchMessage({ type: 'next-reflection' })
     } else {
       setChapter(chapter + 1)
     }
@@ -70,10 +79,11 @@ function App() {
   function restart() {
     setSession(value => value + 1)
     setEarningsStep(1)
+    dispatchMessage({ type: 'reset' })
     setChapter(-1)
   }
 
-  return <main className="documentary" data-reading={reading}>
+  return <main className="documentary" data-reading={reading} data-story-tone={tone}>
     <div className="environment"><DrivingScene /></div>
     <div className="scene-shade" aria-hidden="true" />
     <div className="film-shade" aria-hidden="true" />
@@ -93,36 +103,53 @@ function App() {
         <div className="reader" inert={!reading}>
           <div className="phone-status"><span>Chicago</span><i aria-hidden="true" /><span aria-hidden="true">▴ ▰</span></div>
           <div className="panels" ref={panels} key={session}>
-            {chapters.map((item, index) => <article key={item.app} data-active={chapter === index} hidden={chapter !== index} className={'app-panel app-' + index}>
-              <p className="eyebrow">{item.app}{index === 3 && ` · Step ${earningsStep} of 3`}</p>
-              {index === 3
-                ? <EarningsChapter title={item.title} step={earningsStep} onSpendingConfirmed={() => setEarningsStep(2)} onSkip={goForward} />
-                : <><h2 tabIndex={-1}>{item.title}</h2>{bodies[index]}</>}
-            </article>)}
+            {chapters.map((item, index) => {
+              const app = index === 4 && inChat ? 'Group chat' : item.app
+              return <article key={item.title} data-active={chapter === index} hidden={chapter !== index} className={'app-panel app-' + index}>
+                <p className="eyebrow">{app}{index === 3 && ` · Step ${earningsStep} of 3`}</p>
+                {index < 3 && <><h2 tabIndex={-1}>{item.title}</h2>{bodies[index]}</>}
+                {index === 3 && <EarningsChapter title={item.title} step={earningsStep} onSpendingConfirmed={() => setEarningsStep(2)} onSkip={goForward} />}
+                {index === 4 && <MessageChapter title={item.title} scene={messageScene} dispatch={dispatchMessage} active={inMessage} />}
+                {index === 5 && <CommunityChapter title={item.title} />}
+              </article>
+            })}
           </div>
           <footer className="phone-controls">
             <div className="chapter-progress" role="progressbar" aria-label="Narrative progress" aria-valuemin={1} aria-valuemax={chapters.length} aria-valuenow={Math.max(1, Math.min(chapter + 1, chapters.length))}>
-              {chapters.map((item, index) => <span aria-hidden="true" key={item.app} className={index <= chapter ? 'filled' : ''} />)}
+              {chapters.map((item, index) => <span aria-hidden="true" key={item.title} className={index <= chapter ? 'filled' : ''} />)}
             </div>
             <div className="pager">
               <button type="button" onClick={goBack}>← <span>{chapter === 0 ? 'Opening' : 'Back'}</span></button>
               <span aria-hidden="true">{chapter + 1} / {chapters.length}</span>
-              {enteringSpending
+              {inMessage && !messageAction
+                ? <span className="pager-spacer" aria-hidden="true" />
+                : enteringSpending
                 ? <button key="submit-spending" className="next" type="submit" form={spendingFormId}>Continue →</button>
-                : <button key="advance" className="next" type="button" onClick={goForward}>{chapter === chapters.length - 1 ? 'Closing scene' : choosingSchedule ? 'See results' : 'Continue'} →</button>}
+                : <button key="advance" className="next" type="button" onClick={goForward}>
+                  {chapter === chapters.length - 1 ? 'Closing scene' : choosingSchedule ? 'See results' : messageAction === 'next-reflection' ? 'Next reflection' : 'Continue'} →
+                </button>}
             </div>
           </footer>
         </div>
       </div>
     </div>
     <section className="ending cinema-copy" data-visible={ending} inert={!ending} aria-labelledby="closing-title">
-      <h2 id="closing-title" ref={closing} tabIndex={-1} className="eyebrow">Qian Jiang</h2>
-      <blockquote>“We need to be in the same group. And if one group isn't enough, we'll create more.”</blockquote>
-      <p className="byline">Reporting by <strong>Chugui Liao</strong></p>
-      <p className="note">The driving scene is an illustration.</p>
-      <div className="ending-actions">
-        <button className="cinema-action" onClick={restart}>Restart the journey ↻</button>
-        <button className="back-to-community" onClick={() => setChapter(chapters.length - 1)}>← Back to community</button>
+      <figure className="closing-quote">
+        <blockquote ref={closing} tabIndex={-1}>“We need to be in the same group. And if one group isn't enough, we'll create more.”</blockquote>
+        <figcaption>— Qian Jiang</figcaption>
+      </figure>
+      <div className="closing-reveal">
+        <h2 id="closing-title">No One Drives Alone</h2>
+        <p className="byline">Reporting by <strong>Chugui Liao</strong></p>
+        <details className="closing-method">
+          <summary>Sources and methodology</summary>
+          <p>Jiang’s account and quotations from Jiang and Yu come from Chugui Liao’s interviews as excerpted in the project brief. The Midway reporting lead is pending independent verification.</p>
+          <p>The driving scene is an illustration. The notification and chat are fictional. The reflection describes hypothetical consequences, which depend on individual circumstances.</p>
+        </details>
+        <div className="ending-actions">
+          <button className="cinema-action" onClick={restart}>Restart the journey ↻</button>
+          <button className="back-to-community" onClick={() => setChapter(chapters.length - 1)}>← Back to community</button>
+        </div>
       </div>
     </section>
   </main>
