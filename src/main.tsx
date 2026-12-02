@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { DrivingScene } from './DrivingScene'
 import { Timeline, RideOffer } from './interactives'
 import { EarningsChapter, spendingFormId, type EarningsStep } from './EarningsChapter'
+import './typography.css'
 import './style.css'
 import { CommunityChapter, MessageChapter, initialMessageScene, messageSceneAction, messageSceneReducer } from './ClosingChapters'
 
@@ -17,7 +18,7 @@ const chapters = [
 
 const bodies = [
   <><p>Qian Jiang went from delivering food to driving rideshare in Chicago. His 2009 vehicle did not qualify, so he rents a car to drive.</p>
-    <dl className="dashboard-stats"><div><dt>Weekly earnings target</dt><dd>$1,800–$2,100</dd></div><div><dt>Weekly rental, including insurance</dt><dd>$260</dd></div></dl>
+    <dl className="dashboard-stats"><div><dt>Weekly earnings target</dt><dd className="data-type">$1,800–$2,100</dd></div><div><dt>Weekly rental, including insurance</dt><dd className="data-type">$260</dd></div></dl>
     <p className="note">Jiang’s reported target and rental expense. His actual weekly earnings are unverified here.</p>
     <p className="source-gap">Source verification pending for the vehicle eligibility rule and Jiang’s exact words comparing the car rental to renting another apartment.</p></>,
   <><p>Jiang prefers two windows for airport reservations. Waiting between rides is part of his workday.</p><Timeline /></>,
@@ -97,7 +98,7 @@ function App() {
     <div className="film-shade" aria-hidden="true" />
     <section className="opening cinema-copy" data-visible={chapter === -1} inert={chapter !== -1} aria-labelledby="story-title">
       <p className="eyebrow">Chicago · Labor &amp; Immigration</p>
-      <h1 id="story-title" ref={opening} tabIndex={-1}>No One Can<br />Drive Out <em>Alone</em></h1>
+      <h1 id="story-title" className="hero-title" ref={opening} tabIndex={-1}><span>No One</span>{' '}<span>Drives Alone</span></h1>
       <p className="deck">Behind the wheel in Chicago, a Chinese immigrant driver navigates the uncertain economics of rideshare work and finds connection with other drivers.</p>
       <p className="byline">By <strong>Chugui Liao</strong></p>
       <button type="button" className="cinema-action" onClick={() => setChapter(0)}>Begin the journey <span aria-hidden="true">→</span></button>
@@ -117,8 +118,8 @@ function App() {
               const notificationPanel = index === 4 && notificationShot
               return <article key={item.title} data-active={chapter === index} hidden={chapter !== index} className={'app-panel app-' + index}
                 tabIndex={notificationPanel ? -1 : undefined} aria-label={notificationPanel ? item.title : undefined}>
-                {!notificationPanel && <p className="eyebrow">{app}{index === 3 && ` · Step ${earningsStep} of 3`}</p>}
-                {index < 3 && <><h2 tabIndex={-1}>{item.title}</h2>{bodies[index]}</>}
+                {!notificationPanel && <p className="eyebrow">{app}{index === 3 && <> · Step <span className="data-type">{earningsStep}</span> of <span className="data-type">3</span></>}</p>}
+                {index < 3 && <><h2 className="chapter-title" tabIndex={-1}>{item.title}</h2>{bodies[index]}</>}
                 {index === 3 && <EarningsChapter title={item.title} step={earningsStep} onSpendingConfirmed={() => setEarningsStep(2)} onSkip={goForward} />}
                 {index === 4 && <MessageChapter scene={messageScene} dispatch={dispatchMessage} active={inMessage} />}
                 {index === 5 && <CommunityChapter title={item.title} />}
@@ -131,7 +132,7 @@ function App() {
             </div>
             <div className="pager">
               <button type="button" onClick={goBack}>← <span>{chapter === 0 ? 'Opening' : 'Back'}</span></button>
-              <span aria-hidden="true">{chapter + 1} / {chapters.length}</span>
+              <span className="data-type" aria-hidden="true">{chapter + 1} / {chapters.length}</span>
               {inMessage && !messageAction
                 ? <span className="pager-spacer" aria-hidden="true" />
                 : enteringSpending
@@ -150,7 +151,7 @@ function App() {
         <figcaption>— Qian Jiang</figcaption>
       </figure>
       <div className="closing-reveal">
-        <h2 id="closing-title">No One Drives Alone</h2>
+        <h2 id="closing-title" className="closing-title">No One Drives Alone</h2>
         <p className="byline">Reporting by <strong>Chugui Liao</strong></p>
         <details className="closing-method">
           <summary>Sources and methodology</summary>

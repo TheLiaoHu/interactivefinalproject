@@ -1,13 +1,12 @@
 :root {
   color-scheme: dark;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-body);
   background: #20231f;
   color: #f0ece2;
   --amber: #edba72;
   --muted: #bbc2b8;
   --panel: #262c27;
   --line: #46504a;
-  --serif: Georgia, 'Times New Roman', serif;
   --camera: 1.65s cubic-bezier(.55, .03, .22, 1);
   --gutter: clamp(1.4rem, 6vw, 6rem);
 }
@@ -46,9 +45,6 @@ h1:focus, h2:focus { outline: none; }
 }
 .cinema-copy[data-visible=true] { opacity: 1; visibility: visible; transition: opacity .75s .32s ease; }
 .eyebrow { margin: 0 0 .9rem; color: var(--amber); text-transform: uppercase; font-size: .69rem; font-weight: 650; letter-spacing: .16em; line-height: 1.5; }
-h1, h2, .ride-price, blockquote { font-family: var(--serif); font-weight: 400; }
-h1 { margin: 0; font-size: clamp(2.9rem, 9.4vw, 8.1rem); line-height: .94; letter-spacing: -.063em; color: #f7f0e6; }
-h1 em { color: var(--amber); }
 .deck { max-width: 30rem; margin: 1.4rem 0 1.15rem; font-size: clamp(.96rem, 2vw, 1.18rem); line-height: 1.55; }
 .byline { font-size: .87rem; margin: .65rem 0; }
 .cinema-action {
@@ -78,7 +74,7 @@ h1 em { color: var(--amber); }
 [data-reading=true] .phone { width: var(--phone-width); top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
 [data-reading=true] .phone::before { opacity: 0; }
 .phone-screen { height: 100%; position: relative; overflow: hidden; border-radius: 1.55rem; background: #202520; }
-.ambient-screen { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; color: #e5c38f; background: radial-gradient(ellipse at center, #3c4439, #1c231d); font-size: clamp(2rem, 7vw, 4rem); font-family: var(--serif); }
+.ambient-screen { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; color: #e5c38f; background: radial-gradient(ellipse at center, #3c4439, #1c231d); font-size: clamp(2rem, 7vw, 4rem); font-family: var(--font-body); }
 .ambient-road { position: absolute; inset: 12%; border: .3rem dashed #d9ac64; transform: rotate(-21deg); border-radius: 40%; opacity: .32; }
 .reader { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: #222923; opacity: 0; visibility: hidden; transition: opacity .38s ease, visibility 0s .38s; }
 [data-reading=true] .reader { opacity: 1; visibility: visible; transition: opacity .41s .67s, visibility 0s; }
@@ -87,14 +83,13 @@ h1 em { color: var(--amber); }
 .panels { overflow: auto; overscroll-behavior: contain; scrollbar-color: #43565e transparent; }
 .app-panel { padding: clamp(1rem, 4vw, 2rem); min-height: 100%; animation: enter .4s ease both; }
 @keyframes enter { from { opacity: .35; transform: translateY(.4rem); } to { opacity: 1; transform: translateY(0); } }
-.app-panel h2 { font-size: clamp(2.1rem, 5.4vw, 3.5rem); line-height: 1; letter-spacing: -.05em; margin: 0 0 .9rem; }
-.app-panel > p:not(.eyebrow) { line-height: 1.6; font-size: .92rem; max-width: 58ch; }
+.app-panel > p:not(.eyebrow) { line-height: 1.65; font-size: 1rem; max-width: 58ch; }
 .app-panel > p.note, .app-panel > p.source-gap, .note { color: var(--muted); font-size: .75rem; line-height: 1.48; }
 .source-gap { border-left: 1px solid var(--amber); padding-left: .7rem; }
 .dashboard-stats { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .6rem; margin: 1.25rem 0 .6rem; container-type: inline-size; }
 .dashboard-stats > div { padding: .8rem; border: 1px solid var(--line); background: #1b2930; }
 .dashboard-stats dt, .ride-facts dt { color: var(--muted); font-size: .75rem; }
-.dashboard-stats dd { margin: .35rem 0 0; color: var(--amber); font-family: var(--serif); font-size: clamp(1rem, 6cqw, 2.4rem); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.dashboard-stats dd { margin: .35rem 0 0; color: var(--amber); font-size: clamp(.8rem, 4.7cqw, 1.75rem); overflow-wrap: anywhere; }
 .phone-controls { padding: .45rem 1rem .3rem; border-top: 1px solid var(--line); }
 .chapter-progress { display: grid; grid-template-columns: repeat(6, 1fr); gap: .25rem; }
 .chapter-progress span { background: #34424a; height: 2px; }
@@ -111,7 +106,7 @@ h1 em { color: var(--amber); }
 .timeline { max-width: 28rem; margin: 1.15rem 0; }
 .timeline-stops { list-style: none; margin: 0 0 .8rem; padding: 0; }
 .timeline-stops li {
-  display: grid; grid-template-columns: 5.7rem minmax(0, 1fr); align-items: baseline; gap: .4rem;
+  display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: baseline; gap: .4rem;
   position: relative; margin-left: .25rem; padding: 0 0 .75rem .8rem;
   border-left: 1px solid var(--line); line-height: 1.45; font-size: .87rem;
 }
@@ -120,18 +115,18 @@ h1 em { color: var(--amber); }
   width: .45rem; height: .45rem; border-radius: 50%; background: var(--amber);
 }
 .timeline-stops li:last-child { padding-bottom: 0; border-color: transparent; }
-.timeline-time { color: var(--amber); font-size: .76rem; font-weight: 650; }
+.timeline-time { color: var(--amber); font-size: .76rem; }
 .ride-result { font-size: .82rem; line-height: 1.5; margin: 0; }
 .ride-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem; }
 .ride-header .eyebrow { margin: 0; }
-.ride-price { color: var(--amber); font-size: clamp(3rem, 9vw, 5rem); line-height: 1.1; letter-spacing: -.055em; margin-top: .45rem; }
+.ride-price { color: var(--amber); line-height: 1.1; margin-top: .45rem; }
 .ride-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: .5rem 0 .75rem; padding: .48rem 0; border-block: 1px solid var(--line); }
 .ride-facts dd { margin: .22rem 0 0; font-variant-numeric: tabular-nums; }
 .ride-result { margin-top: .65rem; min-height: 3.7em; }
 
 .ending { max-width: 50rem; }
 .ending[data-visible=true] { transition-delay: .93s; }
-blockquote { margin: 0 0 1rem; font-size: clamp(1.9rem, 5.4vw, 4.8rem); line-height: 1.06; letter-spacing: -.04em; }
+blockquote { margin: 0 0 1rem; font-size: clamp(1.35rem, 3.85vw, 3.15rem); line-height: 1.24; }
 .ending-actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1.1rem; }
 .back-to-community { font-size: .76rem; color: var(--muted); }
 
@@ -144,7 +139,6 @@ blockquote { margin: 0 0 1rem; font-size: clamp(1.9rem, 5.4vw, 4.8rem); line-hei
 }
 @media (max-height: 560px) {
   .cinema-copy { top: 45%; max-height: 85%; overflow: auto; }
-  h1 { font-size: clamp(2rem, 10vh, 4rem); }
   .deck { margin: .65rem 0; }
   .cinema-action { margin-top: .4rem; }
 }

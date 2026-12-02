@@ -61,7 +61,7 @@
   font-size: .77rem; color: #d5ded5; padding: .6rem .75rem;
   border-left: 2px solid #839c87; background: #27302d;
 }
-.chat-chinese { display: block; margin-top: .4rem; color: #b6cbb9; font: 500 .9rem system-ui, sans-serif; letter-spacing: normal; }
+.chat-chinese { display: block; margin-top: .4rem; color: #b6cbb9; font-size: .9rem; font-weight: 500; letter-spacing: normal; }
 .chat-thread { margin-block: .9rem .6rem; padding: .75rem; background: #222a2b; border: 1px solid #475352; }
 .chat-messages, .community-messaging ul { list-style: none; margin: 0; padding: 0; }
 .chat-message {
@@ -82,18 +82,18 @@
 .reflection-count { margin-top: 1.5rem; margin-bottom: .4rem; }
 .reflection-panel { min-height: 7rem; animation: enter .85s ease both; }
 .reflection-panel p {
-  margin: 0; max-width: 30ch; line-height: 1.23;
-  font: 400 clamp(1.5rem, 4.5vw, 2.5rem)/1.22 var(--serif);
+  margin: 0; max-width: 35ch;
+  font: 400 clamp(1.22rem, 3.6vw, 1.8rem)/1.42 var(--font-body);
 }
 .reflection-panel p:focus, .closing-quote blockquote:focus { outline: none; }
 
 .editorial-context { padding: .7rem .8rem; border: 1px solid #515a50; background: #2b302a; }
 .editorial-context h3, .community-recollection h3, .community-messaging h3 {
-  margin: 0 0 .35rem; font-size: .82rem; color: #c7d7bd;
+  margin: 0 0 .55rem; color: #c7d7bd;
 }
 .editorial-context p { margin: 0; font-size: .78rem; line-height: 1.55; color: #d3d7cd; }
 .community-recollection, .community-messaging { margin-top: 1.35rem; }
-.community-recollection > p { font-size: .91rem; line-height: 1.6; }
+.community-recollection > p { font-size: 1rem; line-height: 1.65; }
 .reporting-quote { margin: 1rem 0; padding: 0 0 0 .7rem; border-left: 2px solid #839c87; }
 .reporting-quote blockquote {
   margin: 0 0 .3rem; letter-spacing: normal;
@@ -117,7 +117,6 @@
 .ending .closing-reveal { margin-top: 1.35rem; }
 .ending[data-visible=true] .closing-reveal { animation: closing-credits .65s 2.35s both; }
 @keyframes closing-credits { from { visibility: hidden; opacity: 0; } to { visibility: visible; opacity: 1; } }
-.ending .closing-reveal h2 { margin: 0; font: 400 clamp(1.55rem, 4vw, 2.65rem)/1.15 var(--serif); }
 .closing-method { max-width: 41ch; font-size: .77rem; color: #d9dedf; line-height: 1.4; }
 .closing-method summary { width: fit-content; padding-block: .35rem; cursor: pointer; color: #e3caa8; }
 .closing-method p { margin: .35rem 0 .55rem; }

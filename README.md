@@ -1,4 +1,4 @@
-# No One Can Drive Out Alone
+# No One Drives Alone
 
 A standalone interactive journalism feature by Chugui Liao, built with React, TypeScript and Vite.
 
@@ -26,3 +26,13 @@ The renderer uses Three.js (MIT). The two WebP fallback frames in `public/` are 
 The WebGL renderer loads separately from the article. Seven reusable street blocks supply the driving loop. The renderer caps pixel density, can lower resolution on slower devices, and omits dynamic shadows on narrow screens. The scenery can be paused. Reduced-motion preferences keep the street and lighting still and shorten camera transitions. Without WebGL, the fallback frames preserve access to the full story.
 
 The story uses the supplied briefs. The V2 brief provides the reconstructed schedule and closing quotation. The source article, documentary photographs, specific vehicle eligibility rule and rental quotation remain pending. The ride decision, simulator and notification scenarios are illustrative.
+
+## Typography and font licenses
+
+The display stack reserves its first slot for Pricedown Black. The available files did not have verifiable website embedding rights, so the build ships Anton as the temporary display face. A licensed Pricedown Black webfont and its embedding terms are needed to replace it.
+
+- Inter variable Latin and IBM Plex Mono Latin Medium come from `@fontsource-variable/inter` and `@fontsource/ibm-plex-mono` 5.3.0.
+- Anton Latin Regular comes from `@fontsource/anton` 5.3.0.
+- Noto Sans SC is a five-glyph WOFF2 subset of the [Google Fonts distribution](https://github.com/google/fonts/tree/main/ofl/notosanssc), covering the Chinese text in the simulated chat. The browser can use installed Chinese typefaces for additional glyphs.
+
+All four bundled faces use the SIL Open Font License 1.1. The notices are in `public/font-licenses/`. Fonts load from this site, and the story can render while the files load.

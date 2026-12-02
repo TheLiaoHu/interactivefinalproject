@@ -95,7 +95,7 @@ export function MessageChapter({ scene, dispatch, active }: {
 
   if (scene.stage === 'chat') {
     return <>
-      <h2 tabIndex={-1}>Driver Community <span className="chat-chinese" lang="zh-Hans">司机互助群</span></h2>
+      <h2 className="chapter-title-quiet" tabIndex={-1}>Driver Community <span className="chat-chinese" lang="zh-Hans">司机互助群</span></h2>
       <p className="simulation-label">Illustrative group-chat simulation. These messages are fictional and are not an actual recovered conversation.</p>
       <div className="chat-thread" role="log" aria-label="Fictional driver messages">
         <ol className="chat-messages" role="list">
@@ -116,9 +116,9 @@ export function MessageChapter({ scene, dispatch, active }: {
 
   if (scene.stage === 'reflection') {
     return <>
-      <h2 tabIndex={-1}>On your own</h2>
+      <h2 className="chapter-title-quiet" tabIndex={-1}>On your own</h2>
       <p className="simulation-label">This is an illustrative scenario, not a prediction of what would happen to an individual driver.</p>
-      <p className="note reflection-count">Reflection {scene.index + 1} of {reflections.length}</p>
+      <p className="note reflection-count">Reflection <span className="data-type">{scene.index + 1}</span> of <span className="data-type">{reflections.length}</span></p>
       <div className="reflection-panel" key={scene.index}>
         <p tabIndex={-1} data-reflection-current>{reflections[scene.index]}</p>
       </div>
@@ -156,13 +156,13 @@ const communityTopics = [
 
 export function CommunityChapter({ title }: { title: string }) {
   return <>
-    <h2 tabIndex={-1}>{title}</h2>
+    <h2 className="chapter-title" tabIndex={-1}>{title}</h2>
     <aside className="editorial-context" aria-labelledby="midway-verification-title">
-      <h3 id="midway-verification-title">Reporting in progress · Midway</h3>
+      <h3 className="section-title" id="midway-verification-title">Reporting in progress · Midway</h3>
       <p>A reporting lead points to October 18, 2025, at the Midway Airport rideshare lot and a possible connection to Operation Midway Blitz. The date, location, agencies involved, and circumstances still need independent verification.</p>
     </aside>
     <section className="community-recollection" aria-labelledby="jiang-recollection-title">
-      <h3 id="jiang-recollection-title">Jiang’s recollection · O’Hare</h3>
+      <h3 className="section-title" id="jiang-recollection-title">Jiang’s recollection · O’Hare</h3>
       <p>In Chugui Liao’s reporting, Qian Jiang recalled a December encounter with immigration enforcement at O’Hare International Airport. The Midway reporting lead concerns a separate event.</p>
       <figure className="reporting-quote">
         <blockquote>“But in this line of work, nobody can really make it out of a place like that on their own.”</blockquote>
@@ -176,7 +176,7 @@ export function CommunityChapter({ title }: { title: string }) {
       <p>Jiang hopes more Chinese drivers will join SEIU Local 1 and build relationships beyond their immediate social and family circles.</p>
     </section>
     <section className="community-messaging" aria-labelledby="community-topics-title">
-      <h3 id="community-topics-title">What drivers share</h3>
+      <h3 className="section-title" id="community-topics-title">What drivers share</h3>
       <p className="note">Illustrated topics from driver networks.</p>
       <ul role="list">
         {communityTopics.map(([topic, description]) => <li key={topic}><strong>{topic}</strong><span>{description}</span></li>)}
