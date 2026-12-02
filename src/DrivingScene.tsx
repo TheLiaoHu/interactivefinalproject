@@ -15,7 +15,7 @@ export function DrivingScene() {
     let height = 1
     const start = performance.now()
     const texture = new Image()
-    texture.src = '/chicago-night.webp'
+    texture.src = new URL('./chicago-night.webp', document.baseURI).href
     const redrawTexture = () => { if (motion.matches) draw(start, true) }
     texture.addEventListener('load', redrawTexture)
 
