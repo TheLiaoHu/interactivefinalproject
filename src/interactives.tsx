@@ -40,58 +40,6 @@ export function RideOffer() {
   </div>
 }
 
-const fields = [
-  { id: 'gross', label: 'Weekly gross driver earnings', unit: '$', value: 1800, min: 0, max: 10000, step: 1 },
-  { id: 'days', label: 'Working days per week', unit: 'days', value: 6, min: 0, max: 7, step: 1 },
-  { id: 'hours', label: 'Working hours per day', unit: 'hrs', value: 10, min: 0, max: 24, step: 0.25 },
-  { id: 'rental', label: 'Weekly vehicle rental', unit: '$', value: 260, min: 0, max: 10000, step: 1 },
-  { id: 'fuel', label: 'Weekly fuel or charging', unit: '$', value: 180, min: 0, max: 10000, step: 1 },
-  { id: 'other', label: 'Other weekly operating expenses', unit: '$', value: 60, min: 0, max: 10000, step: 1 },
-] as const
-
-const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
-const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })
-const expenses = [{ id: 'rental', label: 'Rental' }, { id: 'fuel', label: 'Fuel' }, { id: 'other', label: 'Other' }] as const
-
-export function Simulator() {
-  const defaults = () => Object.fromEntries(fields.map(field => [field.id, String(field.value)]))
-  const [inputs, setInputs] = useState(defaults)
-  const values = Object.fromEntries(fields.map(field => {
-    const value = inputs[field.id].trim() === '' ? NaN : Number(inputs[field.id])
-    const valid = Number.isFinite(value) && value >= field.min && value <= field.max && (field.id !== 'days' || Number.isInteger(value))
-    return [field.id, valid ? value : NaN]
-  }))
-  const total = values.rental + values.fuel + values.other
-  const hours = values.days * values.hours
-  const remaining = values.gross - total
-  return <div className="interactive simulator">
-    <div className="sim-inputs">
-      <p className="eyebrow">Build a hypothetical week</p>
-      {fields.map(field => <div className="field" key={field.id}>
-        <label htmlFor={field.id}>{field.label}{field.id === 'rental' && <small>Reported starting value</small>}</label>
-        <div className="input-unit"><span aria-hidden="true">{field.unit}</span><input id={field.id} type="number" min={field.min} max={field.max} step={field.step} value={inputs[field.id]}
-          aria-invalid={Number.isNaN(values[field.id])} aria-describedby={Number.isNaN(values[field.id]) ? field.id + '-error' : undefined}
-          onChange={event => setInputs(previous => ({ ...previous, [field.id]: event.target.value }))} /></div>
-        {Number.isNaN(values[field.id]) && <small className="field-error" id={field.id + '-error'}>Enter {field.id === 'days' ? 'a whole number' : 'a number'} from {field.min} to {field.max}.</small>}
-      </div>)}
-      <button className="reset" type="button" onClick={() => setInputs(defaults())}>Reset inputs</button>
-    </div>
-    <div className="sim-output">
-      <div className="sim-summary"><p className="eyebrow">Your weekly estimate</p>
-      <div aria-live="polite">
-        <p className="big-number">{Number.isFinite(remaining) ? money.format(remaining) : '—'}</p>
-        <p className="note">Remaining after listed expenses, before taxes</p>
-        <dl className="ride-facts"><div><dt>Effective hourly earnings</dt><dd>{hours > 0 && Number.isFinite(remaining) ? money.format(remaining / hours) : '—'}</dd></div><div><dt>Weekly working hours</dt><dd>{Number.isFinite(hours) ? number.format(hours) : '—'}</dd></div></dl>
-      </div>
-      </div>
-      <div className="sim-breakdown"><h3>Expenses and remaining earnings</h3>
-      <p className="note expense-total">Total operating expenses {Number.isFinite(total) ? money.format(total) : "—"}</p>
-      <div className="expense-bar" aria-hidden="true">{Number.isFinite(remaining) && Math.max(total, values.gross) > 0 && expenses.map(item => <span key={item.id} className={item.id} style={{ width: (values[item.id] / Math.max(total, values.gross) * 100) + '%' }} />)}</div>
-      <ul className="expense-list">{expenses.map(item => <li key={item.id}><span><i className={item.id} />{item.label}</span><span>{Number.isFinite(values[item.id]) ? money.format(values[item.id]) : '—'}</span></li>)}<li><span><i className="remaining" />Remaining</span><span>{Number.isFinite(remaining) ? money.format(remaining) : "—"}</span></li></ul></div>
-    </div>
-  </div>
-}
-
 const nodes = [
   { name: 'WeChat groups', description: 'A shared place for drivers to exchange information and find support.' },
   { name: 'Traffic', description: 'Drivers can share traffic information that helps others plan their trips.' },

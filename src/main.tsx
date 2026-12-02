@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { DrivingScene } from './DrivingScene'
-import { Timeline, RideOffer, Simulator, Network } from './interactives'
+import { Timeline, RideOffer, Network } from './interactives'
+import { EarningsChapter } from './EarningsChapter'
 import './style.css'
 
 const chapters = [
@@ -20,7 +21,7 @@ const bodies = [
     <p className="source-gap">Source verification pending for the vehicle eligibility rule and Jiang’s exact words comparing the car rental to renting another apartment.</p></>,
   <><p>A working day includes time between trips. Jiang’s usual schedule is shaped by the airport reservations he prefers and the time he sets aside to eat and rest.</p><Timeline /></>,
   <><p>Jiang completed this documented Lyft trip in Hyde Park. Make a hypothetical choice using its figures. The screen is a recreation.</p><RideOffer /></>,
-  <><p>How much would remain after a week on the road? This illustrative model starts with Jiang’s reported rental expense and hypothetical figures for the other inputs. Include waiting in your working hours.</p><Simulator /></>,
+  null,
   <><p>Language barriers, unfamiliar roads and complicated platform interfaces can make the work harder to navigate. Learning the roads and the apps can help with daily decisions, while some uncertainties remain outside a driver’s control.</p><div className="notebook-entry"><h3>At O’Hare</h3><p>Jiang recalled an encounter with immigration enforcement at O’Hare. His account is a recollection. Details and exact wording are pending review of the source article.</p></div></>,
   <><p>Jiang’s efforts to organize Chinese rideshare drivers start with connecting people who often work alone. In WeChat groups, drivers can exchange information about traffic, safety and vehicle repairs.</p><Network /><p>Jiang hopes more drivers will connect through SEIU Local 1.</p><p className="source-gap">Additional interview excerpts are pending review of the source article.</p></>,
 ]
@@ -28,6 +29,7 @@ const bodies = [
 function App() {
   const [chapter, setChapter] = useState(-1)
   const [session, setSession] = useState(0)
+  const [personalSpending, setPersonalSpending] = useState<number | null>(null)
   const panels = useRef<HTMLDivElement>(null)
   const opening = useRef<HTMLHeadingElement>(null)
   const closing = useRef<HTMLHeadingElement>(null)
@@ -48,6 +50,7 @@ function App() {
 
   function restart() {
     setSession(value => value + 1)
+    setPersonalSpending(null)
     setChapter(-1)
   }
 
@@ -73,8 +76,9 @@ function App() {
           <div className="panels" ref={panels} key={session}>
             {chapters.map((item, index) => <article key={item.app} data-active={chapter === index} hidden={chapter !== index} className={'app-panel app-' + index}>
               <p className="eyebrow">{item.app}</p>
-              <h2 tabIndex={-1}>{item.title}</h2>
-              {bodies[index]}
+              {index === 3
+                ? <EarningsChapter title={item.title} spending={personalSpending} onSpendingChange={setPersonalSpending} />
+                : <><h2 tabIndex={-1}>{item.title}</h2>{bodies[index]}</>}
             </article>)}
           </div>
           <footer className="phone-controls">
@@ -84,7 +88,7 @@ function App() {
             <div className="pager">
               <button type="button" onClick={() => setChapter(chapter - 1)}>← <span>{chapter === 0 ? 'Opening' : 'Back'}</span></button>
               <span aria-hidden="true">{chapter + 1} / {chapters.length}</span>
-              <button className="next" type="button" onClick={() => setChapter(chapter + 1)}>{chapter === chapters.length - 1 ? 'Closing scene' : 'Continue'} →</button>
+              <button className="next" type="button" onClick={() => setChapter(chapter + 1)}>{chapter === chapters.length - 1 ? 'Closing scene' : chapter === 3 && personalSpending === null ? 'Skip estimate' : 'Continue'} →</button>
             </div>
           </footer>
         </div>
