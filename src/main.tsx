@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { DrivingScene } from './DrivingScene'
 import { Timeline, RideOffer, Network } from './interactives'
-import { EarningsChapter } from './EarningsChapter'
+import { EarningsChapter, spendingFormId, type EarningsStep } from './EarningsChapter'
 import './style.css'
 
 const chapters = [
@@ -29,16 +29,19 @@ const bodies = [
 function App() {
   const [chapter, setChapter] = useState(-1)
   const [session, setSession] = useState(0)
-  const [personalSpending, setPersonalSpending] = useState<number | null>(null)
+  const [earningsStep, setEarningsStep] = useState<EarningsStep>(1)
   const panels = useRef<HTMLDivElement>(null)
   const opening = useRef<HTMLHeadingElement>(null)
   const closing = useRef<HTMLHeadingElement>(null)
   const previous = useRef(-1)
   const reading = chapter >= 0 && chapter < chapters.length
   const ending = chapter === chapters.length
+  const inEarnings = chapter === 3
+  const enteringSpending = inEarnings && earningsStep === 1
+  const choosingSchedule = inEarnings && earningsStep === 2
 
   useEffect(() => {
-    if (chapter === previous.current) return
+    if (chapter === -1 && previous.current === -1) return
     previous.current = chapter
     if (reading) {
       if (panels.current) panels.current.scrollTop = 0
@@ -46,11 +49,27 @@ function App() {
     } else {
       (ending ? closing : opening).current?.focus({ preventScroll: true })
     }
-  }, [chapter, ending, reading])
+  }, [chapter, earningsStep, ending, reading])
+
+  function goBack() {
+    if (inEarnings && earningsStep !== 1) {
+      setEarningsStep(earningsStep === 3 ? 2 : 1)
+    } else {
+      setChapter(chapter - 1)
+    }
+  }
+
+  function goForward() {
+    if (choosingSchedule) {
+      setEarningsStep(3)
+    } else {
+      setChapter(chapter + 1)
+    }
+  }
 
   function restart() {
     setSession(value => value + 1)
-    setPersonalSpending(null)
+    setEarningsStep(1)
     setChapter(-1)
   }
 
@@ -75,9 +94,9 @@ function App() {
           <div className="phone-status"><span>Chicago</span><i aria-hidden="true" /><span aria-hidden="true">▴ ▰</span></div>
           <div className="panels" ref={panels} key={session}>
             {chapters.map((item, index) => <article key={item.app} data-active={chapter === index} hidden={chapter !== index} className={'app-panel app-' + index}>
-              <p className="eyebrow">{item.app}</p>
+              <p className="eyebrow">{item.app}{index === 3 && ` · Step ${earningsStep} of 3`}</p>
               {index === 3
-                ? <EarningsChapter title={item.title} spending={personalSpending} onSpendingChange={setPersonalSpending} />
+                ? <EarningsChapter title={item.title} step={earningsStep} onSpendingConfirmed={() => setEarningsStep(2)} onSkip={goForward} />
                 : <><h2 tabIndex={-1}>{item.title}</h2>{bodies[index]}</>}
             </article>)}
           </div>
@@ -86,9 +105,11 @@ function App() {
               {chapters.map((item, index) => <span aria-hidden="true" key={item.app} className={index <= chapter ? 'filled' : ''} />)}
             </div>
             <div className="pager">
-              <button type="button" onClick={() => setChapter(chapter - 1)}>← <span>{chapter === 0 ? 'Opening' : 'Back'}</span></button>
+              <button type="button" onClick={goBack}>← <span>{chapter === 0 ? 'Opening' : 'Back'}</span></button>
               <span aria-hidden="true">{chapter + 1} / {chapters.length}</span>
-              <button className="next" type="button" onClick={() => setChapter(chapter + 1)}>{chapter === chapters.length - 1 ? 'Closing scene' : chapter === 3 && personalSpending === null ? 'Skip estimate' : 'Continue'} →</button>
+              {enteringSpending
+                ? <button key="submit-spending" className="next" type="submit" form={spendingFormId}>Continue →</button>
+                : <button key="advance" className="next" type="button" onClick={goForward}>{chapter === chapters.length - 1 ? 'Closing scene' : choosingSchedule ? 'See results' : 'Continue'} →</button>}
             </div>
           </footer>
         </div>
