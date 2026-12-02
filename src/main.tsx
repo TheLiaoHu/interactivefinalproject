@@ -18,7 +18,7 @@ const chapters = [
 
 const bodies = [
   <><p>Qian Jiang went from delivering food to driving rideshare in Chicago. His 2009 vehicle did not qualify, so he rents a car to drive.</p>
-    <dl className="dashboard-stats"><div><dt>Weekly earnings target</dt><dd className="data-type">$1,800–$2,100</dd></div><div><dt>Weekly rental, including insurance</dt><dd className="data-type">$260</dd></div></dl>
+    <dl className="dashboard-stats"><div><dt className="component-label">Weekly earnings target</dt><dd className="data-type">$1,800–$2,100</dd></div><div><dt className="component-label">Weekly rental, including insurance</dt><dd className="data-type">$260</dd></div></dl>
     <p className="note">Jiang’s reported target and rental expense. His actual weekly earnings are unverified here.</p>
     <p className="source-gap">Source verification pending for the vehicle eligibility rule and Jiang’s exact words comparing the car rental to renting another apartment.</p></>,
   <><p>Jiang prefers two windows for airport reservations. Waiting between rides is part of his workday.</p><Timeline /></>,

@@ -24,14 +24,14 @@
 
 .notification-banner[data-arrived=true] {
   max-width: 29rem; margin-top: 1.35rem; border-radius: 1.1rem;
-  background: var(--text); color: var(--canvas);
+  background: var(--text-body); color: var(--canvas);
   animation: enter .35s ease both;
 }
 .sim-notification:not(:empty) { padding: .75rem .9rem .7rem; }
 .sim-notification p { margin: 0; font-size: .88rem; line-height: 1.4; }
 .notification-meta {
   display: flex; align-items: center; gap: .45rem; margin-bottom: .55rem;
-  color: var(--panel); font-size: .72rem;
+  color: var(--panel); font-size: .75rem; font-weight: 500;
 }
 .notification-icon {
   position: relative; flex: 0 0 1.2rem; height: 1.2rem;
@@ -39,11 +39,11 @@
 }
 .notification-icon::before {
   content: ''; position: absolute; inset: .3rem .24rem .34rem;
-  background: var(--text); border-radius: .25rem;
+  background: var(--text-body); border-radius: .25rem;
 }
 .notification-icon::after {
   content: ''; position: absolute; bottom: .24rem; left: .37rem;
-  width: .23rem; height: .23rem; background: var(--text); transform: skewY(-35deg);
+  width: .23rem; height: .23rem; background: var(--text-body); transform: skewY(-35deg);
 }
 .notification-age { margin-inline-start: auto; }
 .sim-notification .notification-title { margin-bottom: .23rem; font-weight: 650; }
@@ -58,10 +58,10 @@
 .notification-choices button:focus-visible { outline-color: var(--panel); outline-offset: -4px; border-radius: .5rem; }
 
 .app-panel > p.simulation-label {
-  font-size: .77rem; color: var(--text); padding: .6rem .75rem;
-  border-left: 2px solid var(--accent); background: var(--panel);
+  font-size: .77rem; color: var(--text-body); padding: .6rem .75rem;
+  border-left: 2px solid var(--line); background: var(--panel);
 }
-.chat-chinese { display: block; margin-top: .4rem; color: var(--accent-text); font-size: .9rem; font-weight: 500; letter-spacing: normal; }
+.chat-chinese { display: block; margin-top: .4rem; color: var(--text-secondary); font-size: .9rem; font-weight: 500; letter-spacing: normal; }
 .chat-thread { margin-block: .9rem .6rem; padding: .75rem; background: var(--canvas); border: 1px solid var(--line); }
 .chat-messages, .community-messaging ul { list-style: none; margin: 0; padding: 0; }
 .chat-message {
@@ -71,9 +71,9 @@
 .chat-message + .chat-message { margin-top: .55rem; }
 .chat-avatar {
   display: grid; place-items: center; width: 1.85rem; aspect-ratio: 1;
-  font-size: .72rem; border-radius: 50%; color: var(--text); background: var(--panel);
+  font-size: .72rem; border-radius: 50%; color: var(--text-body); background: var(--panel);
 }
-.chat-driver { display: block; margin-block: 0 .16rem; color: var(--muted); font-size: .69rem; }
+.chat-driver { display: block; margin-block: 0 .16rem; color: var(--text-secondary); font-size: .75rem; font-weight: 600; }
 .chat-message-body p {
   width: fit-content; margin: 0; padding: .4rem .55rem; border-radius: 0 .55rem .55rem;
   background: var(--panel); font-size: .81rem; line-height: 1.45;
@@ -89,17 +89,17 @@
 
 .editorial-context { padding: .7rem .8rem; border: 1px solid var(--line); background: var(--panel); }
 .editorial-context h3, .community-recollection h3, .community-messaging h3 {
-  margin: 0 0 .55rem; color: var(--accent-text);
+  margin: 0 0 .55rem;
 }
-.editorial-context p { margin: 0; font-size: .78rem; line-height: 1.55; color: var(--text); }
+.editorial-context p { margin: 0; font-size: .78rem; line-height: 1.55; color: var(--text-body); }
 .community-recollection, .community-messaging { margin-top: 1.35rem; }
 .community-recollection > p { font-size: 1rem; line-height: 1.65; }
-.reporting-quote { margin: 1rem 0; padding: 0 0 0 .7rem; border-left: 2px solid var(--accent); }
+.reporting-quote { margin: 1rem 0; padding: 0 0 0 .7rem; border-left: 2px solid var(--line); }
 .reporting-quote blockquote {
   margin: 0 0 .3rem; letter-spacing: normal;
   font-size: clamp(1.15rem, 3.3vw, 1.55rem); line-height: 1.28;
 }
-.reporting-quote figcaption { font-size: .74rem; color: var(--muted); }
+.reporting-quote figcaption { font-size: .74rem; color: var(--text-secondary); }
 .community-messaging { padding: .75rem; background: var(--canvas); border: 1px solid var(--line); }
 .community-messaging .note { margin-top: 0; }
 .community-messaging ul { display: grid; gap: .4rem; }
@@ -107,13 +107,13 @@
   display: grid; gap: .14rem; max-width: 29rem; border-radius: 0 .55rem .55rem;
   background: var(--panel); padding: .42rem .58rem; font-size: .79rem; line-height: 1.42;
 }
-.community-messaging strong { color: var(--text); }
+.community-messaging strong { color: var(--text-body); }
 .community-conclusion { margin-bottom: 0; }
 
 .ending { max-height: 85%; overflow: auto; scrollbar-width: thin; }
 .closing-quote { margin: 0; }
 .closing-quote blockquote { margin-bottom: .45rem; }
-.closing-quote figcaption { color: var(--accent-text); font-size: .86rem; }
+.closing-quote figcaption { color: var(--text-secondary); font-size: .86rem; }
 .ending .closing-reveal { margin-top: 1.35rem; }
 .ending[data-visible=true] .closing-reveal { animation: closing-credits .65s 2.35s both; }
 @keyframes closing-credits { from { visibility: hidden; opacity: 0; } to { visibility: visible; opacity: 1; } }

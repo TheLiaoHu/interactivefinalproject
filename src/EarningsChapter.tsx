@@ -51,7 +51,7 @@ export function EarningsChapter({ title, step, onSpendingConfirmed, onSkip }: {
     <h2 className="chapter-title" tabIndex={-1}>How much does it cost to live your life?</h2>
     <p>Estimate your weekly spending, including rent, food, bills and other personal expenses.</p>
     <form id={spendingFormId} className="spending-form" onSubmit={saveSpending} noValidate>
-      <label htmlFor="weekly-spending">Weekly personal spending</label>
+      <label className="component-label" htmlFor="weekly-spending">Weekly personal spending</label>
       <div className="spending-input">
         <span className="data-type" aria-hidden="true">$</span>
         <input id="weekly-spending" className="data-type" type="number" inputMode="decimal" min="0" step="any" required value={draft}
@@ -70,12 +70,12 @@ export function EarningsChapter({ title, step, onSpendingConfirmed, onSkip }: {
     <p>Choose a weekly schedule. Include time spent waiting for rides.</p>
     <div className="budget-sliders">
       <div className="budget-slider">
-        <label htmlFor="schedule-days">Working days per week</label><span className="data-type" aria-hidden="true">{schedule.days} days</span>
+        <label className="component-label" htmlFor="schedule-days">Working days per week</label><span className="data-type" aria-hidden="true">{schedule.days} days</span>
         <input id="schedule-days" type="range" min="1" max={maxDays} value={schedule.days} aria-valuetext={schedule.days + ' days'}
           onChange={event => setSchedule({ ...schedule, days: event.target.valueAsNumber })} />
       </div>
       <div className="budget-slider">
-        <label htmlFor="schedule-hours">Working hours per day</label><span className="data-type" aria-hidden="true">{schedule.hours} hours</span>
+        <label className="component-label" htmlFor="schedule-hours">Working hours per day</label><span className="data-type" aria-hidden="true">{schedule.hours} hours</span>
         <input id="schedule-hours" type="range" min="1" max={maxDailyHours} value={schedule.hours} aria-valuetext={schedule.hours + ' hours'}
           onChange={event => setSchedule({ ...schedule, hours: event.target.valueAsNumber })} />
       </div>

@@ -22,9 +22,9 @@ export function Timeline() {
 export function RideOffer() {
   const [decision, setDecision] = useState<'accept' | 'wait' | null>(null)
   return <div className="interactive ride">
-    <div className="ride-header"><span className="eyebrow">Simulated Lyft request</span><span className="note">Hyde Park, Chicago</span></div>
+    <div className="ride-header"><span className="component-label">Simulated Lyft request</span><span className="note">Hyde Park, Chicago</span></div>
     <div className="ride-price financial-metric">$2.06</div>
-    <dl className="ride-facts"><div><dt>Duration</dt><dd><span className="data-type">9</span> minutes</dd></div><div><dt>Distance</dt><dd><span className="data-type">1.26</span> miles</dd></div></dl>
+    <dl className="ride-facts"><div><dt className="component-label">Duration</dt><dd><span className="data-type">9</span> minutes</dd></div><div><dt className="component-label">Distance</dt><dd><span className="data-type">1.26</span> miles</dd></div></dl>
     <div className="choices" role="group" aria-label="Choose what to do with the ride">
       <button type="button" aria-pressed={decision === 'accept'} onClick={() => setDecision('accept')}>Accept the ride</button>
       <button type="button" aria-pressed={decision === 'wait'} onClick={() => setDecision('wait')}>Wait for another ride</button>

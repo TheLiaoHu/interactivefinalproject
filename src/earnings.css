@@ -1,43 +1,43 @@
 .spending-form { max-width: 24rem; margin-top: 1.4rem; }
-.spending-form label { display: block; margin-bottom: .35rem; font-size: .85rem; }
+.spending-form label { display: block; margin-bottom: .35rem; }
 .spending-input {
   display: flex; align-items: center; gap: .5rem; padding: .25rem .7rem;
-  border: 1px solid var(--line); background: var(--canvas); color: var(--muted);
+  border: 1px solid var(--line); background: var(--canvas); color: var(--text-secondary);
 }
-.spending-input:focus-within { border-color: var(--accent-text); }
+.spending-input:focus-within { border-color: var(--accent-interactive); }
 .spending-input span { white-space: nowrap; }
 .spending-input input {
   width: 100%; min-width: 0; min-height: 44px; border: 0;
-  background: transparent; color: var(--text); font-size: 1rem; appearance: textfield;
+  background: transparent; color: var(--text-body); font-size: 1rem; appearance: textfield;
 }
 .spending-input input::-webkit-inner-spin-button { appearance: none; }
 .spending-error { color: var(--critical); font-size: .82rem; }
-.budget-action { min-height: 44px; padding: 0 .15rem; border: 0; background: transparent; color: var(--accent-text); font-size: .78rem; }
+.budget-action { min-height: 44px; padding: 0 .15rem; border: 0; background: transparent; color: var(--text-label); font-size: .78rem; }
 .budget-action:hover { text-decoration: underline; }
 
 .budget-result {
   margin-block: 1.15rem; padding: .85rem 1rem;
-  background: var(--canvas); border: 1px solid var(--line); --balance-color: var(--accent-text);
+  background: var(--canvas); border: 1px solid var(--line); --balance-color: var(--text-data);
 }
-.budget-result[data-balance=positive] { --balance-color: var(--accent-text); }
+.budget-result[data-balance=positive] { --balance-color: var(--text-data); }
 .budget-result[data-balance=negative] { --balance-color: var(--critical); }
 .budget-result .note { margin: 0; }
 .budget-amount {
-  margin: .3rem 0 .4rem; color: var(--accent-text); line-height: 1.1;
+  margin: .3rem 0 .4rem; color: var(--text-data); line-height: 1.1;
   overflow-wrap: anywhere;
 }
 .budget-balance { margin: .65rem 0 0; color: var(--balance-color); font-size: .8rem; overflow-wrap: anywhere; }
-.budget-balance span { color: var(--muted); }
+.budget-balance span { color: var(--text-secondary); }
 .budget-sliders { max-width: 30rem; margin-top: 1.35rem; }
 .budget-slider { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: .5rem; font-size: .85rem; }
 .budget-slider + .budget-slider { margin-top: .65rem; }
-.budget-slider span { color: var(--accent-text); font-variant-numeric: tabular-nums; }
-.budget-slider input { grid-column: 1 / -1; width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent-text); }
+.budget-slider span { color: var(--text-data); font-variant-numeric: tabular-nums; }
+.budget-slider input { grid-column: 1 / -1; width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent-interactive); }
 .budget-schedule-total { margin: .5rem 0 0; padding-top: .8rem; border-top: 1px solid var(--line); font-size: .85rem; }
 .budget-breakdown { border-block: 1px solid var(--line); margin: .85rem 0; }
-.budget-breakdown summary { padding: .75rem 0; cursor: pointer; color: var(--accent-text); font-size: .85rem; }
+.budget-breakdown summary { padding: .75rem 0; cursor: pointer; color: var(--text-label); font-size: .85rem; }
 .budget-breakdown dl { margin: 0 0 .55rem; }
 .budget-breakdown dl div { display: grid; grid-template-columns: 1fr minmax(0, auto); gap: .5rem; padding: .25rem 0; font-size: .8rem; }
 .budget-breakdown dd { margin: 0; max-width: 12rem; overflow-wrap: anywhere; text-align: right; }
 .app-panel > p.budget-reflection:not(.eyebrow) { font-size: clamp(1.05rem, 3.2vw, 1.25rem); line-height: 1.5; }
-.budget-reflection strong { color: var(--accent-text); font-weight: 400; }
+.budget-reflection strong { color: var(--text-data); font-weight: 400; }
