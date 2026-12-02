@@ -129,20 +129,22 @@ export function MessageChapter({ scene, dispatch, active, title }: {
   return <>
     <h2 tabIndex={-1}>{title}</h2>
     <p>Making a living is only part of the challenge. For immigrant rideshare drivers, working alone can also mean navigating risks that have little to do with earning money.</p>
-    <div className="navigation-screen">
+    <div className="notification-banner" data-arrived={scene.stage === 'notification'}>
       <div className="sim-notification" role="status">
         {scene.stage === 'notification' && <>
-          <p className="eyebrow">Illustrative scenario · Simulated notification</p>
+          <div className="notification-meta">
+            <span className="notification-icon" aria-hidden="true" />
+            <span>Simulated message</span>
+            <span className="notification-age" aria-hidden="true">now</span>
+          </div>
           <p className="notification-title">Driver Community — <span lang="zh-Hans">司机互助群</span></p>
           <p>Immigration enforcement activity reported near the airport rideshare lot.</p>
         </>}
       </div>
-      {scene.stage === 'notification' && <div className="choices notification-choices" role="group" aria-label="Simulated notification choices">
+      {scene.stage === 'notification' && <div className="notification-choices" role="group" aria-label="Simulated notification choices">
         <button type="button" onClick={() => dispatch({ type: 'open', revealImmediately: matchMedia('(prefers-reduced-motion: reduce)').matches })}>Open message</button>
         <button type="button" onClick={() => dispatch({ type: 'dismiss' })}>Dismiss</button>
       </div>}
-      <div className="navigation-road" aria-hidden="true"><span /></div>
-      <p className="note navigation-caption">Illustrated rideshare navigation</p>
     </div>
   </>
 }
