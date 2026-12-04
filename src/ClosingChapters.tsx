@@ -164,7 +164,7 @@ export function CommunityChapter({ title }: { title: string }) {
     </aside>
     <section className="community-recollection" aria-labelledby="jiang-recollection-title">
       <h3 className="section-title" id="jiang-recollection-title">Jiang’s recollection · O’Hare</h3>
-      <p>In Chugui Liao’s reporting, Qian Jiang recalled a December encounter with immigration enforcement at O’Hare International Airport. The Midway reporting lead concerns a separate event.</p>
+      <p>Qian Jiang recalled a December encounter with immigration enforcement at O’Hare International Airport. The Midway reporting lead concerns a separate event.</p>
       <figure className="reporting-quote">
         <blockquote>“But in this line of work, nobody can really make it out of a place like that on their own.”</blockquote>
         <figcaption>Qian Jiang, interviewed by Chugui Liao</figcaption>
